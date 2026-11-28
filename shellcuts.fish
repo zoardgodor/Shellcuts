@@ -80,13 +80,8 @@ switch $option
                 if test "$over" = "y"
                     if echo "$command" > ~/.local/bin/$name
                         chmod +x ~/.local/bin/$name
-                        read -P "Do you want to test the shortcut now? (y/n): " test
-                        if test "$test" = "y"
-                        $name
-                        else
                         echo "Shortcut created."
                         exit
-                        end
                     else
                     echo "ERROR"
                     exit
@@ -98,13 +93,8 @@ switch $option
             else
                 if echo "$command" > ~/.local/bin/$name
                     chmod +x ~/.local/bin/$name
-                    read -P "Do you want to test the shortcut now? (y/n): " test
-                    if test "$test" = "y"
-                        $name
-                    else
                     echo "Shortcut created."
                     exit
-                    end
                 else
                 echo "ERROR"
                 exit
@@ -131,13 +121,8 @@ switch $option
                 if test "$over1" = "y"
                     if cp $script ~/.local/bin/$name
                         chmod +x ~/.local/bin/$name
-                        read -P "Do you want to test the shortcut now? (y/n): " test1
-                        if test "$test1" = "y"
-                        $name
-                        else
                         echo "Shortcut created successfully."
                         exit
-                        end
                     else
                     echo "ERROR"
                     exit
@@ -149,13 +134,8 @@ switch $option
             else
                 if cp $script ~/.local/bin/$name
                     chmod +x ~/.local/bin/$name
-                    read -P "Do you want to test the shortcut now? (y/n): " test
-                    if test "$test" = "y"
-                        $name
-                    else
                     echo "Shortcut created."
                     exit
-                    end
                 else
                 echo "ERROR"
                 exit
