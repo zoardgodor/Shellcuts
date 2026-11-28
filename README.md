@@ -44,7 +44,7 @@ It will ask whether you want to create a shortcut for a command or a script file
 
 Next, it asks for the name of the shortcut. It checks whether it already exists. If so, it can be overwritten. You can provide any name (e.g., "update").
 
-Next, install the shortcut. You can also test it.
+Next, install the shortcut.
 
 ## Afterward, the shortcut can be run using the @ prefix followed by the name. E.g., @update
 
