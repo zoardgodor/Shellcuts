@@ -57,6 +57,18 @@ This lists the installed shortcuts.
 This lists the installed shortcuts.
 You select one from the list and type in its name (including the @ prefix) (For example, @update) And it will then delete it.
 
+## Arguments:
+
+## --help or -h
+Shows a help message.
+
+## --install or -i:
+Install the script to ~/.local/bin
+After that, you can simply use it from the terminal with the shellcuts command.
+
+## --uninstall or -u:
+Uninstall the script from ~/.local/bin
+
 ## Future plans:
 
 Shortcut automation

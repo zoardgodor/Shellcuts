@@ -4,6 +4,51 @@ if not test -d ~/.local/bin
 mkdir -p ~/.local/bin
 end
 
+if not contains ~/.local/bin $PATH
+if test $SHELL = "/bin/bash"
+    echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.bashrc
+else if test $SHELL = "/bin/zsh"
+echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.zshrc
+end
+end
+
+switch $argv[1]
+case "--help" "-h"
+    echo "--install or -i: Install the script to ~/.local/bin"
+    echo "--uninstall or -u: Uninstall the script from ~/.local/bin"
+    echo "--help or -h: Show this help message"
+    echo "To use the script, run it without any arguments"
+    exit
+case "--install" "-i"
+    if not test -d ~/.local/bin
+    mkdir -p ~/.local/bin
+    end
+    if not contains ~/.local/bin $PATH
+    if test $SHELL = "/bin/bash"
+        echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.bashrc
+    else if test $SHELL = "/bin/zsh"
+    echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.zshrc
+    end
+    end
+    set path (status current-filename)
+    if cp $path ~/.local/bin/shellcuts
+    chmod +x ~/.local/bin/shellcuts
+    echo "Script installed. Run 'shellcuts' to use it."
+    else
+    echo "ERROR"
+    end
+    exit
+case "--uninstall" "-u"
+    set path (status current-filename)
+    if test -f ~/.local/bin/shellcuts
+    rm ~/.local/bin/shellcuts
+    echo "shellcuts uninstalled."
+    else
+    echo "shellcuts is not installed."
+    end
+    exit
+end
+
 echo "Shellcuts"
 echo "---"
 echo "1. Make a shortcut"
@@ -150,4 +195,6 @@ switch $option
         exit
     case "*"
         echo "Invalid option. Exiting."
-end
+        exit
+    end
+
